@@ -11,7 +11,7 @@
  * No dependencies. Works in browsers, Node 18+, Deno, Bun and Cloudflare Workers.
  */
 export class Kasa {
-  constructor({ endpoint = "https://kasa.sadickabbeyquaye.workers.dev", fetch: f } = {}) {
+  constructor({ endpoint = "https://kasa.safeship.workers.dev", fetch: f } = {}) {
     this.endpoint = endpoint.replace(/\/$/, "");
     this.f = f ?? globalThis.fetch.bind(globalThis);
   }
