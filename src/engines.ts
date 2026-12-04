@@ -43,7 +43,7 @@ const MODELS = ["@cf/google/gemma-3-12b-it", "@cf/meta/llama-3.3-70b-instruct-fp
 async function ai(d: Deps, text: string, from: string, to: string): Promise<string> {
   const F = byCode(from)!, T = byCode(to)!;
   const messages = [
-    { role: "system", content: `You translate from ${F.name} to ${T.name} (${T.native}), spoken in Ghana. Reply with the translation only: no notes, no quotes, no romanisation. Keep names, numbers and formatting. Use the correct special letters (ɛ, ɔ, ŋ, ʋ, ƒ, ɖ) where the language uses them.` },
+    { role: "system", content: `You translate from ${F.name} to ${T.name} (${T.native}). Reply with the translation only: no notes, no quotes, no romanisation. Keep names, numbers and formatting. Use the correct special letters (ɛ, ɔ, ŋ, ʋ, ƒ, ɖ) where the language uses them. Write Arabic in Arabic script, Modern Standard Arabic.` },
     { role: "user", content: text },
   ];
   let last: unknown;
@@ -77,6 +77,7 @@ export async function translate(d: Deps, text: string, from: string, to: string)
   }
   if (!d.ai) throw new Error("no_engine");
   const out = await ai(d, text, from, to);
+  if (F.aiStrong && T.aiStrong) return { text: out, engine: "ai", quality: "good" };
   const q = [F.quality, T.quality].includes("experimental") ? "experimental" : "fair";
-  return { text: out, engine: "ai", quality: q, note: q === "experimental" ? `${byCode(from === "en" ? to : from)!.name} has no open translation model yet. This is a best guess: check it with a native speaker.` : "General AI translation. Add a free GhanaNLP key for better results." };
+  return { text: out, engine: "ai", quality: q, note: q === "experimental" ? `${byCode(from === "en" ? to : from)!.name} has no open translation model yet. This is a best guess: check it with a native speaker.` : T.aiStrong && F.aiStrong ? undefined : "General AI translation. Add a free GhanaNLP key for better results." };
 }

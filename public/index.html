@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <title>Kasa · Translate Ghanaian languages</title>
-<meta name="description" content="Free translation between English and Twi, Fante, Ewe, Ga, Dagbani and Waali. Open-source JavaScript SDK for developers.">
+<meta name="description" content="Free translation between English and Twi, Fante, Ewe, Ga, Dagbani, Waali and Arabic. Open-source JavaScript SDK for developers.">
 <link rel="stylesheet" href="/app.css">
 </head>
 <body>
@@ -14,7 +14,7 @@
 
 <header class="hero">
   <h1>Speak Ghana.</h1>
-  <p>Translate between English and Twi, Fante, Ewe, Ga, Dagbani and Waali. Free, and open source.</p>
+  <p>Translate between English and Twi, Fante, Ewe, Ga, Dagbani, Waali and Arabic. Free, and open source.</p>
 </header>
 
 <main>
@@ -25,9 +25,9 @@
       <select id="to" aria-label="To language"></select>
     </div>
     <div class="boxes">
-      <textarea id="src" rows="5" maxlength="2000" placeholder="Type something…" aria-label="Text to translate"></textarea>
+      <textarea id="src" dir="auto" rows="5" maxlength="2000" placeholder="Type something…" aria-label="Text to translate"></textarea>
       <div class="out" aria-live="polite">
-        <p id="dst" class="placeholder">Translation</p>
+        <p id="dst" dir="auto" class="placeholder">Translation</p>
         <div class="meta"><span id="badge" class="badge" hidden></span><button id="copy" class="ghost" type="button" hidden>Copy</button></div>
         <p id="note" class="note" hidden></p>
       </div>

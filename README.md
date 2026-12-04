@@ -1,6 +1,6 @@
 # kasa
 
-Translate between English and Twi, Fante, Ewe, Ga, Dagbani and Waali. There's a web page and a small JS file you can drop into your own app.
+Translate between English and Twi, Fante, Ewe, Ga, Dagbani, Waali and Arabic. There's a web page and a small JS file you can drop into your own app.
 
 https://kasa.safeship.workers.dev
 
@@ -21,7 +21,7 @@ r.note    // why it's not fully trusted, if it isn't
 
 Works in the browser, Node 18+, Deno, Bun and Workers.
 
-Codes: `en`, `tw` Twi, `fat` Fante, `ee` Ewe, `gaa` Ga, `dag` Dagbani, `wlx` Waali.
+Codes: `en`, `tw` Twi, `fat` Fante, `ee` Ewe, `gaa` Ga, `dag` Dagbani, `wlx` Waali, `ar` Arabic.
 
 ## Where the translations come from
 

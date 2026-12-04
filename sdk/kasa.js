@@ -7,7 +7,7 @@
  *   r.text     // "Maakye"
  *   r.quality  // "verified" | "good" | "fair" | "experimental"
  *
- * Languages: en, tw (Twi), fat (Fante), ee (Ewe), gaa (Ga), dag (Dagbani), wlx (Waali).
+ * Languages: en, tw (Twi), fat (Fante), ee (Ewe), gaa (Ga), dag (Dagbani), wlx (Waali), ar (Arabic).
  * No dependencies. Works in browsers, Node 18+, Deno, Bun and Cloudflare Workers.
  */
 export class Kasa {

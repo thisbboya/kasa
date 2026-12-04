@@ -48,4 +48,9 @@ describe("translate", () => {
   it("rejects unknown languages", async () => {
     await expect(translate({ ai: fakeAI("") }, "hi", "en", "xx")).rejects.toThrow("unsupported_language");
   });
+  it("treats English to Arabic as good quality", async () => {
+    const r = await translate({ ai: fakeAI("مرحبا") }, "Hello there friend", "en", "ar");
+    expect(r).toMatchObject({ text: "مرحبا", quality: "good" });
+    expect(r.note).toBeUndefined();
+  });
 });
