@@ -1,0 +1,11 @@
+{
+  "name": "kasa",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/v1/*"] },
+  // Workers AI: free daily allowance, no API key needed.
+  "ai": { "binding": "AI" },
+  // 30 translations a minute per IP.
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } }]
+  // Optional secret: KHAYA_KEY (free GhanaNLP key) for better Twi, Fante, Ewe, Ga and Dagbani.
+}

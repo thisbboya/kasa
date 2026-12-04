@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>Kasa · Translate Ghanaian languages</title>
+<meta name="description" content="Free translation between English and Twi, Fante, Ewe, Ga, Dagbani and Waali. Open-source JavaScript SDK for developers.">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<nav class="nav"><span class="mark">Kasa</span><a href="#dev">Developers</a></nav>
+
+<header class="hero">
+  <h1>Speak Ghana.</h1>
+  <p>Translate between English and Twi, Fante, Ewe, Ga, Dagbani and Waali. Free, and open source.</p>
+</header>
+
+<main>
+  <section class="panel" aria-label="Translator">
+    <div class="langs">
+      <select id="from" aria-label="From language"></select>
+      <button id="swap" class="swap" type="button" aria-label="Swap languages">⇄</button>
+      <select id="to" aria-label="To language"></select>
+    </div>
+    <div class="boxes">
+      <textarea id="src" rows="5" maxlength="2000" placeholder="Type something…" aria-label="Text to translate"></textarea>
+      <div class="out" aria-live="polite">
+        <p id="dst" class="placeholder">Translation</p>
+        <div class="meta"><span id="badge" class="badge" hidden></span><button id="copy" class="ghost" type="button" hidden>Copy</button></div>
+        <p id="note" class="note" hidden></p>
+      </div>
+    </div>
+    <button id="go" class="cta" type="button">Translate</button>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="grid">
+    <article class="tile"><h3>Ghanaian-trained</h3><p>Uses GhanaNLP's Khaya engine when available, built on 41,000+ checked sentence pairs.</p></article>
+    <article class="tile"><h3>Honest about quality</h3><p>Every answer says how sure it is. Waali is marked experimental until there's an open model.</p></article>
+    <article class="tile"><h3>Community phrasebook</h3><p>Native speakers add checked phrases on GitHub. Those always win over machines.</p></article>
+  </section>
+
+  <section id="dev" class="dev">
+    <h2>Add it to your app.</h2>
+    <p>One file, no dependencies. Works in the browser, Node, Deno and Cloudflare Workers.</p>
+<pre><code>import { Kasa } from "kasa.js";
+
+const kasa = new Kasa();
+const r = await kasa.translate("Welcome to class", { to: "tw" });
+
+r.text      // the translation
+r.quality   // verified · good · fair · experimental</code></pre>
+    <p class="links"><a href="/kasa.js" download>Download kasa.js</a><a href="https://github.com/thisbboya/kasa">GitHub</a></p>
+  </section>
+</main>
+<footer>Made in Ghana. MIT licence. Help with Waali: add phrases on GitHub.</footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
